@@ -22,6 +22,11 @@
 
 PlayMyJob part d'une **vraie offre d'emploi**, dans n'importe quel domaine, et te fait vivre une journée de travail sur ce poste. Tu discutes librement avec des collègues, des clients ou des patients générés par l'IA. Ils réagissent à ce que tu écris ou dis à voix haute, des urgences tombent, des documents sont à consulter, et des jauges suivent ta journée. À la fin, tu obtiens un **score de compatibilité** avec le poste, tes points forts et un conseil.
 
+<div align="center">
+<img src="docs/scene.svg" alt="Une journée de travail qui se joue en douze secondes" width="100%">
+<sub><i>Aucun vrai patient n'a été blessé pendant les tests. Le café, lui, n'a pas survécu.</i></sub>
+</div>
+
 ```mermaid
 flowchart LR
     A["🔎 Je cherche<br/>une vraie offre"] --> B["🪪 Je badge<br/>à mon arrivée"]

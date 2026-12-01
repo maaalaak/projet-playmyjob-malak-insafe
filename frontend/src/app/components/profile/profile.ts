@@ -14,6 +14,7 @@ import { httpErrorMessage } from '../../utils/http-error-message';
 import { ConfirmDialog } from '../confirm-dialog/confirm-dialog';
 import { EmptyState } from '../empty-state/empty-state';
 import { ErrorMessage } from '../error-message/error-message';
+import { Icon } from '../icon/icon';
 import { HistoryList } from '../history-list/history-list';
 import { Loader } from '../loader/loader';
 import { ProfileEditor } from '../profile-editor/profile-editor';
@@ -26,7 +27,7 @@ const DELETE_CONFIRMATION: ConfirmDialogData = {
 };
 
 @Component({
-  imports: [MatButtonModule, RouterLink, EmptyState, ErrorMessage, HistoryList, Loader, ProfileEditor, SkillsRadar],
+  imports: [MatButtonModule, RouterLink, EmptyState, ErrorMessage, HistoryList, Icon, Loader, ProfileEditor, SkillsRadar],
   selector: 'app-profile',
   styleUrl: './profile.scss',
   templateUrl: './profile.html',

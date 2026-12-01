@@ -50,8 +50,15 @@
     }
 
     h3 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       margin: 16px 0 4px;
       font-size: 1.15rem;
+
+      app-icon {
+        color: var(--tint);
+      }
     }
 
     p {
@@ -74,27 +81,52 @@
   }
 
   &__person {
-    font-size: 3.5rem;
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--tint), #7b5cff);
+    color: #ffffff;
+    font-size: 1.9rem;
     animation: bob 2.4s ease-in-out infinite;
   }
 
   // Les 4 humeurs s'affichent chacune à leur tour.
+  // Les 4 humeurs s'affichent chacune à leur tour, dans une bulle.
   &__mood {
     position: relative;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
+    width: 104px;
+    height: 38px;
+    border-radius: 999px 999px 999px 6px;
     background: #ffffff;
-    box-shadow: 0 6px 14px rgb(0 0 0 / 15%);
+    box-shadow: 0 6px 14px rgb(0 0 0 / 12%);
 
     span {
       position: absolute;
       inset: 0;
       display: grid;
       place-items: center;
-      font-size: 1.6rem;
+      font-size: 0.9rem;
+      font-weight: 700;
       opacity: 0;
       animation: mood-cycle 8s infinite;
+
+      &:nth-child(1) {
+        color: #22a884;
+      }
+
+      &:nth-child(2) {
+        color: #5b6178;
+      }
+
+      &:nth-child(3) {
+        color: #c98a00;
+      }
+
+      &:nth-child(4) {
+        color: #d0472b;
+      }
 
       @for $i from 1 through 4 {
         &:nth-child(#{$i}) {
@@ -106,6 +138,9 @@
 
   &__timer {
     position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     top: 22px;
     color: #c2412a;
     font-size: 1.2rem;
@@ -124,7 +159,7 @@
     span {
       display: block;
       height: 100%;
-      background: linear-gradient(90deg, #3fd0a5, #ffc43d, #ff6b4a);
+      background: linear-gradient(90deg, #7b5cff, #3a5bff, #ff6b4a);
       animation: countdown 6s linear infinite;
     }
   }
@@ -137,16 +172,16 @@
     span {
       height: 10px;
       border-radius: 999px;
-      background: linear-gradient(90deg, #3fd0a5, #22a884);
+      background: linear-gradient(90deg, #8ea2ff, #3a5bff);
       animation: gauge 4s ease-in-out infinite alternate;
 
       &:nth-child(2) {
-        background: linear-gradient(90deg, #ffc43d, #f59e0b);
+        background: linear-gradient(90deg, #b6a3ff, #7b5cff);
         animation-delay: -1.3s;
       }
 
       &:nth-child(3) {
-        background: linear-gradient(90deg, #6a8cff, #3a5bff);
+        background: linear-gradient(90deg, #ffa48c, #ff6b4a);
         animation-delay: -2.6s;
       }
     }
@@ -156,7 +191,7 @@
     width: 8px;
     height: 20px;
     border-radius: 999px;
-    background: #7b5cff;
+    background: linear-gradient(#7b5cff, #3a5bff);
     animation: wave 1s ease-in-out infinite;
 
     @for $i from 1 through 7 {
@@ -168,9 +203,9 @@
 
   &__stamp {
     padding: 8px 18px;
-    border: 3px solid #22a884;
+    border: 3px solid #ff6b4a;
     border-radius: 10px;
-    color: #22a884;
+    color: #ff6b4a;
     font-family: var(--font-display);
     font-size: 1.5rem;
     font-weight: 700;

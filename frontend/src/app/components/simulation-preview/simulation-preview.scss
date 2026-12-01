@@ -44,7 +44,15 @@
   }
 
   &__avatar {
-    font-size: 3.5rem;
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border: 1px solid rgb(255 255 255 / 35%);
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgb(255 255 255 / 25%), rgb(255 255 255 / 8%));
+    font-size: 1.6rem;
     line-height: 1;
     transform-origin: bottom center;
     animation: breathe 3s ease-in-out infinite;
@@ -159,6 +167,9 @@
     list-style: none;
 
     li {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       padding: 6px 12px;
       border-radius: 999px;
       background: #3fd0a5;

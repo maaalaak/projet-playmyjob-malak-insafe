@@ -1,0 +1,24 @@
+:host {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 1.1em;
+  height: 1.1em;
+  vertical-align: -0.18em;
+}
+
+svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+
+// Le triangle de lecture et le carré d'arrêt sont toujours pleins ; le cœur et l'étoile le deviennent sur demande.
+.icon__solid,
+.icon--filled .icon__fill {
+  fill: currentColor;
+}

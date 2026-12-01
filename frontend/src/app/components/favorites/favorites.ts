@@ -8,11 +8,12 @@ import { FavoriteService } from '../../services/favorite-service';
 import { httpErrorMessage } from '../../utils/http-error-message';
 import { EmptyState } from '../empty-state/empty-state';
 import { ErrorMessage } from '../error-message/error-message';
+import { Icon } from '../icon/icon';
 import { Loader } from '../loader/loader';
 import { OfferCard } from '../offer-card/offer-card';
 
 @Component({
-  imports: [MatButtonModule, RouterLink, EmptyState, ErrorMessage, Loader, OfferCard],
+  imports: [MatButtonModule, RouterLink, EmptyState, ErrorMessage, Icon, Loader, OfferCard],
   selector: 'app-favorites',
   styleUrl: './favorites.scss',
   templateUrl: './favorites.html',

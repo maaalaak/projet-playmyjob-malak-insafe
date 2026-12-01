@@ -7,14 +7,14 @@
 
     <div class="home__hero-inner">
       <div class="home__intro">
-        <p class="home__kicker">✨ Simulation de métier par l'IA</p>
+        <p class="home__kicker"><app-icon name="sparkle" /> Simulation de métier par l'IA</p>
         <h1>Vis le métier <span class="home__highlight">avant</span> de postuler.</h1>
 
         <p class="home__rotator">
           Aujourd'hui, tu es
           <!-- La clé change avec le métier : l'élément est recréé et son animation repart. -->
-          @for (job of [currentJob()]; track job.name) {
-            <strong class="home__job">{{ job.icon }} {{ job.name }}</strong>
+          @for (job of [currentJob()]; track job) {
+            <strong class="home__job">{{ job }}</strong>
           }
         </p>
 
@@ -22,9 +22,9 @@
         <a matButton="filled" class="home__cta" routerLink="/offers">Découvrir les offres →</a>
 
         <ul class="home__perks">
-          <li>🌍 Vraies offres</li>
-          <li>🤖 Journée unique</li>
-          <li>🎤 Réponds à la voix</li>
+          <li><app-icon name="globe" /> Vraies offres</li>
+          <li><app-icon name="sparkle" /> Journée unique</li>
+          <li><app-icon name="mic" /> Réponds à la voix</li>
         </ul>
       </div>
 
@@ -40,7 +40,7 @@
         @for (step of steps; track step.title) {
           <li [style.--order]="$index">
             <span class="home__step-number">{{ $index + 1 }}</span>
-            <span class="home__step-icon" aria-hidden="true">{{ step.icon }}</span>
+            <span class="home__step-icon"><app-icon [name]="step.icon" /></span>
             <h3>{{ step.title }}</h3>
             <p>{{ step.text }}</p>
           </li>
@@ -53,7 +53,7 @@
     <app-feature-showcase />
 
     <section class="home__final">
-      <span class="home__final-emoji" aria-hidden="true">🚀</span>
+      <span class="home__final-icon"><app-icon name="arrow-up-right" /></span>
       <h2>Prêt·e pour ton premier jour ?</h2>
       <p>Une offre, une journée, un verdict. Ça prend 5 minutes.</p>
       <a matButton="filled" routerLink="/offers">Je commence maintenant</a>

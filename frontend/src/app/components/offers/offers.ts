@@ -14,6 +14,7 @@ import { OfferSearchForm } from '../../interfaces/offer-search-form';
 import { OfferService } from '../../services/offer-service';
 import { EmptyState } from '../empty-state/empty-state';
 import { ErrorMessage } from '../error-message/error-message';
+import { Icon } from '../icon/icon';
 import { Loader } from '../loader/loader';
 import { OfferCard } from '../offer-card/offer-card';
 import { httpErrorMessage } from '../../utils/http-error-message';
@@ -27,6 +28,7 @@ function isContractType(value: string | null): value is ContractType {
 @Component({
   imports: [
     ReactiveFormsModule,
+    Icon,
     MatButtonModule,
     MatFormFieldModule,
     MatInputModule,

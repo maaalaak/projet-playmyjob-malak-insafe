@@ -29,7 +29,7 @@
                 <small>{{ category.domain }}</small>
               </div>
               <div class="job-carousel__body">
-                <span class="job-carousel__icon" aria-hidden="true">{{ category.icon }}</span>
+                <span class="job-carousel__icon" aria-hidden="true">{{ category.domain.charAt(0) }}</span>
                 <h3>{{ category.domain }}</h3>
                 <p>{{ category.line }}</p>
                 <a [routerLink]="['/offers']" [queryParams]="{ job: category.job }">Voir les offres de {{ category.job }} →</a>

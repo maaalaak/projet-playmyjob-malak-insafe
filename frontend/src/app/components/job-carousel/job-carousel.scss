@@ -1,0 +1,179 @@
+.job-carousel {
+  h2 {
+    margin: 4px 0 0;
+    font-size: clamp(1.6rem, 4vw, 2.25rem);
+  }
+
+  &__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  &__kicker {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #3a5bff;
+  }
+
+  &__arrows {
+    display: flex;
+    gap: 8px;
+
+    button {
+      width: 44px;
+      height: 44px;
+      border: none;
+      border-radius: 50%;
+      background: #3a5bff;
+      box-shadow: 0 8px 20px rgb(58 91 255 / 30%);
+      color: #ffffff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+
+      &:hover,
+      &:focus-visible {
+        background: #2a44d6;
+        transform: scale(1.1);
+      }
+    }
+  }
+
+  // Une marge verticale laisse la place aux ombres et au survol, sans montrer la page suivante sur les côtés.
+  &__viewport {
+    overflow: hidden;
+    margin: -16px 0;
+    padding: 16px 0;
+  }
+
+  // Les pages sont côte à côte : on décale la piste d'une page entière à chaque fois.
+  &__track {
+    display: flex;
+    transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  &__page {
+    display: grid;
+    flex: 0 0 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0 2px;
+    list-style: none;
+
+    @media (max-width: 800px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  // Une petite fenêtre, comme une application ouverte.
+  &__window {
+    overflow: hidden;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 12px 30px rgb(31 42 90 / 10%);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+
+    &:hover {
+      box-shadow: 0 20px 40px color-mix(in srgb, var(--tint) 35%, transparent);
+      transform: translateY(-8px) rotate(-1deg);
+
+      .job-carousel__icon {
+        transform: scale(1.2) rotate(8deg);
+      }
+    }
+  }
+
+  &__chrome {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    background: var(--tint);
+
+    span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgb(255 255 255 / 70%);
+    }
+
+    small {
+      margin-left: auto;
+      color: #ffffff;
+      font-weight: 700;
+    }
+  }
+
+  &__body {
+    padding: 20px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--tint) 12%, #ffffff), #ffffff 60%);
+
+    h3 {
+      margin: 8px 0 4px;
+      font-size: 1.25rem;
+    }
+
+    p {
+      min-height: 3em;
+      margin: 0 0 16px;
+      color: var(--color-text-muted);
+      font-style: italic;
+    }
+
+    a {
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--color-primary);
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  &__icon {
+    display: inline-block;
+    font-size: 2.8rem;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  &__dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 24px;
+
+    button {
+      width: 12px;
+      height: 12px;
+      padding: 0;
+      border: none;
+      border-radius: 999px;
+      background: rgb(58 91 255 / 25%);
+      cursor: pointer;
+      transition: width 0.3s ease, background-color 0.3s ease;
+    }
+
+    .job-carousel__dot--active {
+      width: 32px;
+      background: #3a5bff;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__track,
+    &__window,
+    &__icon {
+      transition: none;
+    }
+  }
+}

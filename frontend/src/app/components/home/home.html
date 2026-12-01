@@ -1,9 +1,62 @@
 <main class="home">
-  <section class="home__intro">
-    <h1>Vis le métier avant de postuler.</h1>
-    <p>Choisis une vraie offre d'emploi, dans n'importe quel domaine, et découvre ce que tu ferais vraiment au quotidien.</p>
-    <a matButton="filled" routerLink="/offers">Découvrir les offres</a>
+  <section class="home__hero">
+    <!-- Des bulles de couleur qui flottent derrière le texte. -->
+    <div class="home__blobs" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="home__hero-inner">
+      <div class="home__intro">
+        <p class="home__kicker">✨ Simulation de métier par l'IA</p>
+        <h1>Vis le métier <span class="home__highlight">avant</span> de postuler.</h1>
+
+        <p class="home__rotator">
+          Aujourd'hui, tu es
+          <!-- La clé change avec le métier : l'élément est recréé et son animation repart. -->
+          @for (job of [currentJob()]; track job.name) {
+            <strong class="home__job">{{ job.icon }} {{ job.name }}</strong>
+          }
+        </p>
+
+        <p class="home__lead">Choisis une vraie offre d'emploi, dans n'importe quel domaine, et découvre ce que tu ferais vraiment au quotidien.</p>
+        <a matButton="filled" class="home__cta" routerLink="/offers">Découvrir les offres →</a>
+
+        <ul class="home__perks">
+          <li>🌍 Vraies offres</li>
+          <li>🤖 Journée unique</li>
+          <li>🎤 Réponds à la voix</li>
+        </ul>
+      </div>
+
+      <app-simulation-preview />
+    </div>
   </section>
 
-  <app-simulation-preview />
+  <div class="home__content">
+    <section class="home__steps" aria-labelledby="how-title">
+      <p class="home__section-kicker">En 3 étapes</p>
+      <h2 id="how-title">Comment ça marche ?</h2>
+      <ol>
+        @for (step of steps; track step.title) {
+          <li [style.--order]="$index">
+            <span class="home__step-number">{{ $index + 1 }}</span>
+            <span class="home__step-icon" aria-hidden="true">{{ step.icon }}</span>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.text }}</p>
+          </li>
+        }
+      </ol>
+    </section>
+
+    <app-job-carousel />
+
+    <app-feature-showcase />
+
+    <section class="home__final">
+      <span class="home__final-emoji" aria-hidden="true">🚀</span>
+      <h2>Prêt·e pour ton premier jour ?</h2>
+      <p>Une offre, une journée, un verdict. Ça prend 5 minutes.</p>
+      <a matButton="filled" routerLink="/offers">Je commence maintenant</a>
+    </section>
+  </div>
 </main>

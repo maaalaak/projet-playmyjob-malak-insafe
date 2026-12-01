@@ -1,0 +1,55 @@
+<section
+  class="job-carousel"
+  aria-roledescription="carrousel"
+  aria-labelledby="jobs-title"
+  (mouseenter)="paused.set(true)"
+  (mouseleave)="paused.set(false)"
+  (focusin)="paused.set(true)"
+  (focusout)="paused.set(false)"
+>
+  <header class="job-carousel__header">
+    <div>
+      <p class="job-carousel__kicker">Des métiers à essayer</p>
+      <h2 id="jobs-title">Dans quel monde veux-tu passer ta journée ?</h2>
+    </div>
+    <div class="job-carousel__arrows">
+      <button type="button" aria-label="Métiers précédents" (click)="previous()">←</button>
+      <button type="button" aria-label="Métiers suivants" (click)="next()">→</button>
+    </div>
+  </header>
+
+  <div class="job-carousel__viewport">
+    <div class="job-carousel__track" [style.transform]="'translateX(-' + page() * 100 + '%)'">
+      @for (group of pages(); track $index; let pageIndex = $index) {
+        <ul class="job-carousel__page" [attr.aria-hidden]="pageIndex !== page()" [attr.inert]="pageIndex !== page() ? '' : null">
+          @for (category of group; track category.domain) {
+            <li class="job-carousel__window" [style.--tint]="category.color" [style.--order]="$index">
+              <div class="job-carousel__chrome" aria-hidden="true">
+                <span></span><span></span><span></span>
+                <small>{{ category.domain }}</small>
+              </div>
+              <div class="job-carousel__body">
+                <span class="job-carousel__icon" aria-hidden="true">{{ category.icon }}</span>
+                <h3>{{ category.domain }}</h3>
+                <p>{{ category.line }}</p>
+                <a [routerLink]="['/offers']" [queryParams]="{ job: category.job }">Voir les offres de {{ category.job }} →</a>
+              </div>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  </div>
+
+  <div class="job-carousel__dots" role="group" aria-label="Pages du carrousel">
+    @for (group of pages(); track $index) {
+      <button
+        type="button"
+        [class.job-carousel__dot--active]="$index === page()"
+        [attr.aria-label]="'Page ' + ($index + 1)"
+        [attr.aria-current]="$index === page()"
+        (click)="goTo($index)"
+      ></button>
+    }
+  </div>
+</section>

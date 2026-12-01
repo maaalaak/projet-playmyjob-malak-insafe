@@ -1,9 +1,11 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { MatDialog } from '@angular/material/dialog';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { Simulation } from '../../interfaces/simulation';
+import { of } from 'rxjs';
+import { Exchange, Simulation } from '../../interfaces/simulation';
 import { SimulationPage } from './simulation';
 
 const SIMULATION: Simulation = {
@@ -63,5 +65,41 @@ describe('SimulationPage', () => {
 
     expect(element.textContent).toContain('Le patient de la 304 a de la fièvre.');
     expect(element.querySelector('app-reply-box')).not.toBeNull();
+  });
+
+  it('lets the player stop the day early and asks for the result', async () => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([{ path: 'simulation/:offerId', component: SimulationPage }]),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: MatDialog, useValue: { open: () => ({ afterClosed: () => of(true) }) } },
+      ],
+    });
+    const harness: RouterTestingHarness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/simulation/42', SimulationPage);
+    const http: HttpTestingController = TestBed.inject(HttpTestingController);
+    const twoEvents: Simulation = {
+      ...SIMULATION,
+      scenario: { ...SIMULATION.scenario, events: [SIMULATION.scenario.events[0], SIMULATION.scenario.events[0]] },
+    };
+    http.expectOne({ method: 'POST', url: '/api/simulations' }).flush(twoEvents);
+    harness.detectChanges();
+    const element: HTMLElement = harness.routeNativeElement!;
+
+    vi.useFakeTimers();
+    element.querySelector<HTMLButtonElement>('.day-intro__start')!.click();
+    vi.advanceTimersByTime(1000);
+    vi.useRealTimers();
+    harness.detectChanges();
+    expect(element.querySelector('.simulation__stop')).toBeNull();
+
+    const exchange: Exchange = { reply: 'Je vérifie.', timedOut: false, reaction: 'Merci.', mood: 'content', skill: 'Écoute', effects: { team: 5, client: 0, time: 0, quality: 0 } };
+    harness.routeDebugElement!.componentInstance.sendReply('Je vérifie.');
+    http.expectOne({ method: 'POST', url: '/api/simulations/abc/replies' }).flush({ ...twoEvents, exchanges: [exchange] });
+    harness.detectChanges();
+
+    element.querySelector<HTMLButtonElement>('.simulation__stop')!.click();
+    http.expectOne({ method: 'POST', url: '/api/simulations/abc/finish' });
   });
 });

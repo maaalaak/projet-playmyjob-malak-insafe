@@ -108,8 +108,9 @@ class SimulationService {
     if (simulation.status === 'finished') {
       return this.toPublic(simulation);
     }
-    if (!this.isDayOver(simulation)) {
-      throw new HttpError(409, "La journée n'est pas encore terminée");
+    // Le joueur peut arrêter la journée avant la fin, mais il faut au moins une réponse à évaluer.
+    if (simulation.exchanges.length === 0) {
+      throw new HttpError(409, "Réponds au moins à une situation avant d'arrêter la journée");
     }
 
     const gameOver: boolean = hasEmptyGauge(simulation.gauges);

@@ -1,14 +1,18 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, DestroyRef, effect, inject, Signal, signal, untracked, WritableSignal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
+import { filter } from 'rxjs';
 import { ChatMessage } from '../../interfaces/chat-message';
+import { ConfirmDialogData } from '../../interfaces/confirm-dialog-data';
 import { Character, DayEvent, Mood } from '../../interfaces/scenario';
 import { Exchange, GaugeEffects, Simulation } from '../../interfaces/simulation';
 import { User } from '../../interfaces/user';
 import { AuthService } from '../../services/auth-service';
 import { SimulationService } from '../../services/simulation-service';
 import { SpeechService } from '../../services/speech-service';
+import { ConfirmDialog } from '../confirm-dialog/confirm-dialog';
 import { ErrorMessage } from '../error-message/error-message';
 import { GaugePanel } from '../gauge-panel/gauge-panel';
 import { Loader } from '../loader/loader';
@@ -23,6 +27,12 @@ import { WorkDocument } from '../work-document/work-document';
 
 type SimulationStep = 'starting' | 'intro' | 'playing' | 'finishing';
 
+const STOP_CONFIRMATION: ConfirmDialogData = {
+  title: 'Arrêter ta journée ?',
+  message: 'Ton résultat sera calculé sur les situations que tu as déjà vécues.',
+  confirmLabel: 'Voir mon résultat',
+};
+
 @Component({
   imports: [ErrorMessage, GaugePanel, Loader, Conversation, DayClock, DayIntro, EffectBurst, ReplyBox, SceneStage, WorkDocument],
   selector: 'app-simulation',
@@ -35,6 +45,7 @@ export class SimulationPage {
   private readonly simulationService: SimulationService = inject(SimulationService);
   private readonly authService: AuthService = inject(AuthService);
   private readonly destroyRef: DestroyRef = inject(DestroyRef);
+  private readonly dialog: MatDialog = inject(MatDialog);
   protected readonly speechService: SpeechService = inject(SpeechService);
   /** Nombre de messages déjà passés à la voix, pour ne lire que les nouveaux. */
   private spokenCount: number = 0;
@@ -55,6 +66,10 @@ export class SimulationPage {
     const simulation: Simulation | null = this.simulation();
     return simulation !== null && (this.currentIndex() >= simulation.scenario.events.length || this.hasEmptyGauge(simulation));
   });
+  /** On peut arrêter dès qu'une situation a reçu une réponse, tant que la journée continue. */
+  protected readonly canStop: Signal<boolean> = computed(
+    () => this.step() === 'playing' && this.currentIndex() > 0 && !this.isDayOver() && !this.sending(),
+  );
   protected readonly currentEvent: Signal<DayEvent | null> = computed(() =>
     this.isDayOver() ? null : (this.simulation()?.scenario.events[this.currentIndex()] ?? null),
   );
@@ -111,6 +126,21 @@ export class SimulationPage {
 
   protected onTimeout(): void {
     this.answer('', true);
+  }
+
+  /** Arrête la journée avant la fin, après une confirmation, et passe au résultat. */
+  protected stopDay(): void {
+    this.dialog
+      .open<ConfirmDialog, ConfirmDialogData, boolean>(ConfirmDialog, { data: STOP_CONFIRMATION })
+      .afterClosed()
+      .pipe(
+        filter((confirmed: boolean | undefined) => confirmed === true),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe(() => {
+        this.speechService.stop();
+        this.finish();
+      });
   }
 
   protected finish(): void {

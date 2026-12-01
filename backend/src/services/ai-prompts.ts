@@ -70,6 +70,20 @@ export function buildReplyPrompt(
     .join('\n');
 }
 
+/** Comment la journée s'est terminée : jauge à 0, arrêt choisi par le joueur, ou journée complète. */
+function describeEnding(simulation: Simulation, gameOver: boolean): string {
+  const lived: number = simulation.exchanges.length;
+  const total: number = simulation.scenario.events.length;
+
+  if (gameOver) {
+    return "La journée s'est arrêtée avant la fin, car une jauge est tombée à 0.";
+  }
+  if (lived < total) {
+    return `Il a choisi d'arrêter la journée après ${lived} situation(s) sur ${total} : évalue seulement ce qu'il a vécu, sans le pénaliser pour l'arrêt.`;
+  }
+  return 'Il a terminé la journée.';
+}
+
 export function buildAnalysisPrompt(simulation: Simulation, gameOver: boolean): string {
   const journey: string = simulation.exchanges
     .map((exchange: Exchange, index: number) => {
@@ -84,7 +98,7 @@ export function buildAnalysisPrompt(simulation: Simulation, gameOver: boolean): 
     journey,
     '',
     `Jauges finales, sur 100 : ${describeGauges(simulation.gauges)}.`,
-    gameOver ? "La journée s'est arrêtée avant la fin, car une jauge est tombée à 0." : 'Il a terminé la journée.',
+    describeEnding(simulation, gameOver),
     '',
     `Évalue sa compatibilité avec ce poste par un score de 0 à 100, cohérent avec ses réponses et ses jauges.`,
     'Des réponses répétées ou sans rapport avec les situations font nettement baisser le score.',

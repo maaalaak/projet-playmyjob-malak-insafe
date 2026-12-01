@@ -34,6 +34,9 @@
                   {{ speechService.muted() ? '🔇 Son coupé' : '🔊 Son activé' }}
                 </button>
               }
+              @if (canStop()) {
+                <button class="simulation__stop" type="button" (click)="stopDay()">⏹ Arrêter et voir mon résultat</button>
+              }
             </header>
 
             <app-scene-stage

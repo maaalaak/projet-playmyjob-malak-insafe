@@ -1,4 +1,42 @@
 <footer class="footer">
-  <p>PlayMyJob, par Malak et Insafe</p>
-  <p>Master MIAGE, Université Paris 1 Panthéon-Sorbonne</p>
+  <div class="footer__inner">
+    <section class="footer__brand">
+      <a class="footer__logo" routerLink="/">Play<span>My</span>Job</a>
+      <p>Vis le métier avant de postuler : une vraie offre, une journée simulée par l'IA, un verdict.</p>
+      <a class="footer__cta" routerLink="/offers">Découvrir les offres →</a>
+    </section>
+
+    <nav class="footer__column" aria-labelledby="footer-nav-title">
+      <h2 id="footer-nav-title">Navigation</h2>
+      <ul>
+        @for (link of links; track link.path) {
+          <li><a [routerLink]="link.path">{{ link.label }}</a></li>
+        }
+      </ul>
+    </nav>
+
+    <nav class="footer__column" aria-labelledby="footer-jobs-title">
+      <h2 id="footer-jobs-title">Métiers populaires</h2>
+      <ul>
+        @for (job of popularJobs; track job) {
+          <li><a class="footer__job" routerLink="/offers" [queryParams]="{ job }">{{ job }}</a></li>
+        }
+      </ul>
+    </nav>
+
+    <section class="footer__column" aria-labelledby="footer-project-title">
+      <h2 id="footer-project-title">Le projet</h2>
+      <ul>
+        <li>Master MIAGE, Université Paris 1 Panthéon-Sorbonne</li>
+        <li>Par Malak et Insafe</li>
+        <li>Offres : Adzuna · IA : Gemini et Groq</li>
+        <li><a href="https://github.com/maaalaak/projet-playmyjob-malak-insafe" target="_blank" rel="noopener">Code sur GitHub ↗</a></li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="footer__bottom">
+    <p>© {{ year }} PlayMyJob · Projet du cours d'Angular</p>
+    <button type="button" class="footer__top" (click)="scrollToTop()">↑ Haut de page</button>
+  </div>
 </footer>

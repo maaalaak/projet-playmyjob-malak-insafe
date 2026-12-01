@@ -100,33 +100,82 @@
     animation: pop-in 0.4s ease-out 2.4s backwards;
   }
 
-  &__choices {
+  // La zone de réponse : la phrase se dévoile de gauche à droite, comme si on la tapait.
+  &__reply {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border: 1px solid rgb(255 255 255 / 35%);
+    border-radius: 14px;
+    background: rgb(255 255 255 / 10%);
+    animation: pop-in 0.4s ease-out 2.6s backwards;
+  }
+
+  &__typed {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    animation: type 1.6s steps(34, end) 3s backwards;
+
+    // Sur un écran étroit, la phrase passe à la ligne au lieu d'être coupée.
+    @media (max-width: 600px) {
+      white-space: normal;
+    }
+
+    // Le curseur qui clignote au bout de la phrase pendant l'écriture.
+    &::after {
+      content: '';
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      margin-left: 2px;
+      vertical-align: text-bottom;
+      background: #ffffff;
+      animation: blink 0.7s steps(1) 6;
+    }
+  }
+
+  &__mic {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #ff6b4a;
+  }
+
+  // La réaction arrive une fois la réponse écrite.
+  &__effects {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin: 12px 0 0;
+    margin: 14px 0 0;
     padding: 0;
     list-style: none;
 
     li {
-      padding: 8px 16px;
-      border: 1px solid rgb(255 255 255 / 45%);
-      border-radius: 24px;
-      font-size: 0.875rem;
-      cursor: default;
-      transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #3fd0a5;
+      color: #0f3d30;
+      font-size: 0.85rem;
+      font-weight: 700;
       animation: pop-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+
+      &:first-child {
+        background: #ffffff;
+        color: var(--color-primary);
+      }
 
       @for $i from 1 through 3 {
         &:nth-child(#{$i}) {
-          animation-delay: #{2.5 + $i * 0.15}s;
+          animation-delay: #{4.7 + $i * 0.2}s;
         }
-      }
-
-      &:hover {
-        border-color: #ff6b4a;
-        background: #ff6b4a;
-        transform: translateY(-2px);
       }
     }
   }
@@ -182,6 +231,21 @@
   from {
     opacity: 0;
     transform: translateY(8px) scale(0.95);
+  }
+}
+
+@keyframes type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
   }
 }
 

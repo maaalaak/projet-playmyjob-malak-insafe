@@ -4,6 +4,13 @@
   min-height: 100dvh;
 }
 
+// Le menu reste en haut de l'écran quand on fait défiler la page.
+app-header {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+}
+
 app-footer {
   margin-top: auto;
 }

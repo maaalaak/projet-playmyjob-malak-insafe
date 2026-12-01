@@ -1,8 +1,8 @@
 .work-document {
   padding: 20px;
   border-radius: 12px;
-  background: var(--color-background);
-  color: var(--color-primary);
+  background: #fdfbf7;
+  color: #1f2a5a;
   box-shadow: 0 8px 24px rgb(0 0 0 / 25%);
   animation: document-in 0.4s ease-out;
 
@@ -17,7 +17,7 @@
     font-weight: 600;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    color: var(--color-text-muted);
+    color: #646a85;
   }
 
   &__content {

@@ -4,20 +4,17 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px 24px;
-  // Le menu reste en haut quand on fait défiler, sur un fond de verre dépoli.
-  position: sticky;
-  z-index: 5;
-  top: 0;
+  // Un fond de verre dépoli : le contenu qui passe dessous reste deviné.
   padding: 16px 24px;
   border-bottom: 1px solid var(--color-border);
-  background: rgb(255 248 239 / 82%);
+  background: rgb(11 16 38 / 72%);
   backdrop-filter: blur(12px);
 
   &__logo {
     font-family: var(--font-display);
     font-size: 1.5rem;
     font-weight: 700;
-    color: var(--color-primary);
+    color: var(--color-text);
     text-decoration: none;
 
     span {
@@ -68,7 +65,7 @@
 
     &:hover,
     &--active {
-      color: var(--color-primary);
+      color: var(--color-text);
 
       &::after {
         transform: scaleX(1);

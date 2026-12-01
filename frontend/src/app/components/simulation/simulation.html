@@ -19,7 +19,7 @@
         <div class="simulation__workplace">
           <section class="simulation__main">
             <header class="simulation__bar">
-              <span>📍 {{ simulation.scenario.setting }}</span>
+              <span><app-icon name="pin" /> {{ simulation.scenario.setting }}</span>
               @if (clockTime(); as time) {
                 <app-day-clock [time]="time" />
               }
@@ -31,11 +31,11 @@
                   [attr.aria-pressed]="!speechService.muted()"
                   (click)="speechService.toggleMuted()"
                 >
-                  {{ speechService.muted() ? '🔇 Son coupé' : '🔊 Son activé' }}
+                  <app-icon [name]="speechService.muted() ? 'volume-off' : 'volume'" /> {{ speechService.muted() ? 'Son coupé' : 'Son activé' }}
                 </button>
               }
               @if (canStop()) {
-                <button class="simulation__stop" type="button" (click)="stopDay()">⏹ Arrêter et voir mon résultat</button>
+                <button class="simulation__stop" type="button" (click)="stopDay()"><app-icon name="stop" /> Arrêter et voir mon résultat</button>
               }
             </header>
 

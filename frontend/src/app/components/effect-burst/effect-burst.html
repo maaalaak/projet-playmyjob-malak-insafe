@@ -12,7 +12,7 @@
     <ul class="effect-burst__chips">
       @for (chip of burst.chips; track chip.key) {
         <li class="effect-burst__chip" [class.effect-burst__chip--negative]="chip.value < 0" [style.--order]="$index">
-          {{ chip.value > 0 ? '+' : '' }}{{ chip.value }} {{ chip.icon }}
+          {{ chip.value > 0 ? '+' : '' }}{{ chip.value }} <app-icon [name]="chip.icon" />
         </li>
       }
     </ul>

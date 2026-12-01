@@ -4,7 +4,7 @@
     @let effect = lastEffects()?.[gauge.key] ?? 0;
     <li class="gauge-panel__gauge">
       <div class="gauge-panel__label">
-        <span aria-hidden="true">{{ gauge.icon }}</span>
+        <app-icon [name]="gauge.icon" />
         <span>{{ gauge.label }}</span>
         @if (effect !== 0) {
           <span class="gauge-panel__effect" [class.gauge-panel__effect--negative]="effect < 0">

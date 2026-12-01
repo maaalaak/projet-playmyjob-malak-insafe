@@ -3,12 +3,13 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { timer } from 'rxjs';
 import { Simulation } from '../../interfaces/simulation';
+import { Icon } from '../icon/icon';
 
 /** Le temps de voir le badge passer au vert avant que la journée commence. */
 const BADGE_SCAN_MS: number = 900;
 
 @Component({
-  imports: [MatButtonModule],
+  imports: [MatButtonModule, Icon],
   selector: 'app-day-intro',
   styleUrl: './day-intro.scss',
   templateUrl: './day-intro.html',

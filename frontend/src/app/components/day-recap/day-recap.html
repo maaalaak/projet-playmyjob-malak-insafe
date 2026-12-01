@@ -13,7 +13,7 @@
         <strong>Toi :</strong>
         {{ item.exchange.timedOut ? 'pas de réaction à temps' : item.exchange.reply }}
       </p>
-      <p class="day-recap__skill">💡 {{ item.exchange.skill }}</p>
+      <p class="day-recap__skill"><app-icon name="bulb" /> {{ item.exchange.skill }}</p>
     </li>
   }
 </ol>

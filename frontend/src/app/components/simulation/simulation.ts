@@ -21,6 +21,7 @@ import { Conversation } from '../conversation/conversation';
 import { DayClock } from '../day-clock/day-clock';
 import { DayIntro } from '../day-intro/day-intro';
 import { EffectBurst } from '../effect-burst/effect-burst';
+import { Icon } from '../icon/icon';
 import { ReplyBox } from '../reply-box/reply-box';
 import { SceneStage } from '../scene-stage/scene-stage';
 import { WorkDocument } from '../work-document/work-document';
@@ -34,7 +35,7 @@ const STOP_CONFIRMATION: ConfirmDialogData = {
 };
 
 @Component({
-  imports: [ErrorMessage, GaugePanel, Loader, Conversation, DayClock, DayIntro, EffectBurst, ReplyBox, SceneStage, WorkDocument],
+  imports: [ErrorMessage, GaugePanel, Loader, Conversation, DayClock, DayIntro, EffectBurst, Icon, ReplyBox, SceneStage, WorkDocument],
   selector: 'app-simulation',
   styleUrl: './simulation.scss',
   templateUrl: './simulation.html',
@@ -207,7 +208,7 @@ export class SimulationPage {
       if (exchange) {
         messages.push(
           exchange.timedOut
-            ? { id: `${index}-reply`, author: 'narrator', characterId: null, text: "⏰ Temps écoulé : tu n'as pas réagi.", time: event.time }
+            ? { id: `${index}-reply`, author: 'narrator', characterId: null, text: "Temps écoulé : tu n'as pas réagi.", time: event.time }
             : { id: `${index}-reply`, author: 'player', characterId: null, text: exchange.reply, time: event.time },
           { id: `${index}-reaction`, author: 'character', characterId: event.characterId, text: exchange.reaction, time: event.time },
         );

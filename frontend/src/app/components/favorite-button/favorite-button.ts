@@ -8,6 +8,7 @@ import { Offer } from '../../interfaces/offer';
 import { AuthService } from '../../services/auth-service';
 import { FavoriteService } from '../../services/favorite-service';
 import { ConfirmDialog } from '../confirm-dialog/confirm-dialog';
+import { Icon } from '../icon/icon';
 
 const REMOVE_CONFIRMATION: ConfirmDialogData = {
   title: 'Retirer des favoris ?',
@@ -16,6 +17,7 @@ const REMOVE_CONFIRMATION: ConfirmDialogData = {
 };
 
 @Component({
+  imports: [Icon],
   selector: 'app-favorite-button',
   styleUrl: './favorite-button.scss',
   templateUrl: './favorite-button.html',

@@ -24,7 +24,8 @@ describe('EffectBurst', () => {
 
     expect(element.querySelector('.effect-burst--good')).not.toBeNull();
     expect(element.querySelectorAll('.effect-burst__sparkle').length).toBe(10);
-    expect(chips).toEqual(['+10 🤝', '+5 🙂', '+5 ⭐']);
+    expect(chips).toEqual(['+10', '+5', '+5']);
+    expect(element.querySelectorAll('.effect-burst__chip app-icon').length).toBe(3);
   });
 
   it('warns after a bad answer, with negative chips', () => {

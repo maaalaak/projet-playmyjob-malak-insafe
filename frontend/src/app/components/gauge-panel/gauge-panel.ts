@@ -2,11 +2,13 @@ import { Component, input, InputSignal } from '@angular/core';
 import { GaugeDefinition } from '../../interfaces/gauge-definition';
 import { GaugeEffects, Gauges } from '../../interfaces/simulation';
 import { GAUGE_DEFINITIONS } from '../../utils/gauge-definitions';
+import { Icon } from '../icon/icon';
 
 const HIGH_LEVEL: number = 60;
 const LOW_LEVEL: number = 30;
 
 @Component({
+  imports: [Icon],
   selector: 'app-gauge-panel',
   styleUrl: './gauge-panel.scss',
   templateUrl: './gauge-panel.html',

@@ -5,13 +5,14 @@ import { interval, Subscription, take } from 'rxjs';
 import { ReplyForm } from '../../interfaces/reply-form';
 import { SpeechService } from '../../services/speech-service';
 import { VoiceInputService } from '../../services/voice-input-service';
+import { Icon } from '../icon/icon';
 
 const URGENT_SECONDS: number = 45;
 const CRITICAL_SECONDS: number = 10;
 const REPLY_MAX_LENGTH: number = 500;
 
 @Component({
-  imports: [ReactiveFormsModule, MatButtonModule],
+  imports: [ReactiveFormsModule, MatButtonModule, Icon],
   selector: 'app-reply-box',
   styleUrl: './reply-box.scss',
   templateUrl: './reply-box.html',

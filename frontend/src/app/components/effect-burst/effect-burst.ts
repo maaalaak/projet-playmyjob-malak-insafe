@@ -3,17 +3,19 @@ import { Burst, BurstVerdict, EffectChip } from '../../interfaces/effect-burst';
 import { GaugeDefinition } from '../../interfaces/gauge-definition';
 import { GaugeEffects } from '../../interfaces/simulation';
 import { GAUGE_DEFINITIONS } from '../../utils/gauge-definitions';
+import { Icon } from '../icon/icon';
 
 /** Au-delà de +10 ou en dessous de −10 au total, la réponse compte comme bonne ou mauvaise. */
 const VERDICT_THRESHOLD: number = 10;
 const SPARKLE_COUNT: number = 10;
 const MESSAGES: Readonly<Record<BurstVerdict, readonly string[]>> = {
-  good: ['👏 Bien joué !', '🔥 Excellent réflexe !', '💪 Ton équipe est impressionnée !'],
-  neutral: ['👌 Ça passe', '🙂 Correct', '🤔 Peut mieux faire'],
-  bad: ['😬 Aïe…', "😓 Ça ne s'est pas bien passé", '⚠️ Attention !'],
+  good: ['Bien joué !', 'Excellent réflexe !', 'Ton équipe est impressionnée !'],
+  neutral: ['Ça passe', 'Correct', 'Peut mieux faire'],
+  bad: ['Aïe…', "Ça ne s'est pas bien passé", 'Attention !'],
 };
 
 @Component({
+  imports: [Icon],
   selector: 'app-effect-burst',
   styleUrl: './effect-burst.scss',
   templateUrl: './effect-burst.html',

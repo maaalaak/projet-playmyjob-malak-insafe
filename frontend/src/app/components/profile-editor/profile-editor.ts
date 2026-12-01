@@ -19,8 +19,10 @@ function nameControl(): FormControl<string> {
   });
 }
 
+import { Icon } from '../icon/icon';
+
 @Component({
-  imports: [ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatInputModule],
+  imports: [ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, Icon],
   selector: 'app-profile-editor',
   templateUrl: './profile-editor.html',
 })

@@ -1,9 +1,11 @@
+import { IconName } from './icon-name';
+
 export type BurstVerdict = 'good' | 'neutral' | 'bad';
 
 /** Une pastille « +10 ⭐ » qui s'envole de la scène. */
 export interface EffectChip {
   key: string;
-  icon: string;
+  icon: IconName;
   label: string;
   value: number;
 }

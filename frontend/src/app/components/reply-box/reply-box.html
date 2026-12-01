@@ -1,7 +1,7 @@
 <div class="reply-box">
   @if (secondsLeft(); as seconds) {
     <div class="reply-box__countdown" [class.reply-box__countdown--critical]="seconds <= criticalSeconds" role="timer">
-      <span>⏰ Urgent : réponds vite !</span>
+      <span><app-icon name="clock" /> Urgent : réponds vite !</span>
       <strong>{{ seconds }} s</strong>
       <div class="reply-box__countdown-track">
         <div class="reply-box__countdown-fill" [style.width.%]="(seconds / totalSeconds) * 100"></div>
@@ -30,7 +30,7 @@
           [disabled]="disabled()"
           (click)="toggleMicrophone()"
         >
-          {{ voiceInput.listening() ? '⏹ Arrêter' : '🎤 Parler' }}
+          <app-icon [name]="voiceInput.listening() ? 'stop' : 'mic'" /> {{ voiceInput.listening() ? 'Arrêter' : 'Parler' }}
         </button>
       }
       <button matButton="filled" type="submit" [disabled]="disabled() || reply.invalid || !reply.value.trim()">
@@ -41,11 +41,11 @@
 
   <p class="reply-box__status" aria-live="polite">
     @if (voiceInput.listening()) {
-      🎙️ Je t'écoute… Parle, puis relis ta réponse avant de l'envoyer.
+      Je t'écoute… Parle, puis relis ta réponse avant de l'envoyer.
     } @else if (voiceInput.error(); as error) {
       {{ error }}
     } @else if (!voiceInput.isSupported) {
-      🎤 Pour répondre au micro, ouvre PlayMyJob dans Google Chrome ou Edge.
+      Pour répondre au micro, ouvre PlayMyJob dans Google Chrome ou Edge.
     }
   </p>
 </div>

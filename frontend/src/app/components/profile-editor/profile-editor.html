@@ -24,7 +24,7 @@
   @if (error()) {
     <p class="form__error" role="alert">{{ error() }}</p>
   } @else if (saved() && form.pristine) {
-    <p class="form__success" role="status">✅ Profil enregistré.</p>
+    <p class="form__success" role="status"><app-icon name="check" /> Profil enregistré.</p>
   }
 
   <button matButton="filled" type="submit" [disabled]="form.invalid || form.pristine || saving()">

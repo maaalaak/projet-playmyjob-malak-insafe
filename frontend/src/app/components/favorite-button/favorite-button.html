@@ -8,5 +8,5 @@
   [title]="isFavorite() ? 'Retirer des favoris' : 'Ajouter aux favoris'"
   (click)="toggle()"
 >
-  <span aria-hidden="true">{{ isFavorite() ? '♥' : '♡' }}</span>
+  <app-icon name="heart" [filled]="isFavorite()" />
 </button>

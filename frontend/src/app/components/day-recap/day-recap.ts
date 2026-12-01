@@ -1,6 +1,7 @@
 import { Component, computed, input, InputSignal, Signal } from '@angular/core';
 import { Character, DayEvent } from '../../interfaces/scenario';
 import { Exchange, Simulation } from '../../interfaces/simulation';
+import { Icon } from '../icon/icon';
 
 interface RecapItem {
   event: DayEvent;
@@ -9,6 +10,7 @@ interface RecapItem {
 }
 
 @Component({
+  imports: [Icon],
   selector: 'app-day-recap',
   styleUrl: './day-recap.scss',
   templateUrl: './day-recap.html',

@@ -7,7 +7,8 @@
   // Un fond de verre dépoli : le contenu qui passe dessous reste deviné.
   padding: 16px 24px;
   border-bottom: 1px solid var(--color-border);
-  background: rgb(11 16 38 / 72%);
+  border-bottom-color: rgb(31 42 90 / 8%);
+  background: rgb(255 255 255 / 55%);
   backdrop-filter: blur(12px);
 
   &__logo {

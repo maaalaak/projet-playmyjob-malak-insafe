@@ -1,14 +1,14 @@
 @use '@angular/material' as mat;
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
 
   @include mat.theme(
     (
       color: (
         primary: mat.$blue-palette,
         tertiary: mat.$orange-palette,
-        theme-type: dark,
+        theme-type: light,
       ),
       typography: Inter,
       density: 0,
@@ -17,24 +17,24 @@ html {
 
   @include mat.theme-overrides(
     (
-      primary: #8ea2ff,
-      on-primary: #0b1026,
-      surface: #141c42,
-      on-surface: #eef1ff,
+      primary: #1f2a5a,
+      on-primary: #ffffff,
+      surface: #ffffff,
+      on-surface: #1f2a5a,
     )
   );
 
-  // Le bleu nuit de la marque (fonds des bandeaux et du badge), et le texte clair sur le fond sombre.
+  // Le bleu nuit de la marque sert au texte et aux bandeaux, sur un fond pastel animé.
   --color-primary: #1f2a5a;
   --color-on-primary: #ffffff;
   --color-accent: #ff6b4a;
-  --color-background: #0b1026;
-  --color-text: #eef1ff;
-  --color-lavender: #8ea2ff;
-  // Les cartes sont en verre dépoli : un blanc très transparent posé sur le fond animé.
-  --color-surface: rgb(255 255 255 / 6%);
-  --color-text-muted: rgb(226 230 255 / 66%);
-  --color-border: rgb(255 255 255 / 12%);
+  --color-background: #f1f0ff;
+  --color-text: #1f2a5a;
+  --color-lavender: #3a5bff;
+  // Les cartes sont en verre blanc : on devine les couleurs du fond à travers.
+  --color-surface: rgb(255 255 255 / 66%);
+  --color-text-muted: #5b6178;
+  --color-border: rgb(255 255 255 / 80%);
   --font-display: 'Fraunces', serif;
   // Les couleurs vives du site : un bleu électrique et un violet, en dégradé.
   --color-blue: #3a5bff;
@@ -60,7 +60,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--color-background);
+  background: linear-gradient(160deg, #eceeff 0%, #fdf2ee 50%, #eaf5ff 100%) fixed var(--color-background);
   color: var(--color-text);
   font: var(--mat-sys-body-large);
 
@@ -71,9 +71,10 @@ body {
     z-index: -2;
     inset: -25vmax;
     background:
-      radial-gradient(38vmax 38vmax at 22% 18%, rgb(58 91 255 / 42%), transparent 65%),
-      radial-gradient(34vmax 34vmax at 82% 32%, rgb(255 107 74 / 24%), transparent 65%),
-      radial-gradient(42vmax 42vmax at 48% 88%, rgb(123 92 255 / 38%), transparent 65%);
+      radial-gradient(36vmax 36vmax at 20% 18%, rgb(142 162 255 / 55%), transparent 65%),
+      radial-gradient(32vmax 32vmax at 84% 28%, rgb(255 170 140 / 50%), transparent 65%),
+      radial-gradient(40vmax 40vmax at 50% 90%, rgb(120 200 255 / 45%), transparent 65%),
+      radial-gradient(26vmax 26vmax at 70% 60%, rgb(255 160 210 / 32%), transparent 65%);
     animation: aurora 34s ease-in-out infinite alternate;
     pointer-events: none;
   }
@@ -85,8 +86,8 @@ body {
     z-index: -1;
     inset: -64px;
     background-image:
-      linear-gradient(rgb(255 255 255 / 5%) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(255 255 255 / 5%) 1px, transparent 1px);
+      linear-gradient(rgb(31 42 90 / 5%) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(31 42 90 / 5%) 1px, transparent 1px);
     background-size: 64px 64px;
     mask-image: radial-gradient(ellipse at 50% 0%, #000 15%, transparent 80%);
     animation: grid-slide 30s linear infinite;
@@ -102,7 +103,7 @@ h3 {
 }
 
 a {
-  color: #b9c5ff;
+  color: #2a44d6;
 }
 
 ::selection {
@@ -223,7 +224,7 @@ router-outlet + * {
 
   &__success {
     margin: 0 0 8px;
-    color: #5fd4b0;
+    color: #1b7a43;
   }
 }
 

@@ -5,7 +5,7 @@
   box-sizing: border-box;
   min-height: calc(100dvh - 140px);
   padding: 40px 24px;
-  background: transparent;
+  background: radial-gradient(circle at top, #263266, var(--color-primary) 60%);
   color: var(--color-on-primary);
 
   // Sur le fond sombre, les boutons Material par défaut se confondent avec la page.

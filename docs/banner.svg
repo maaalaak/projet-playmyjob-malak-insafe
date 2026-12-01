@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-label="PlayMyJob, vis le métier avant de postuler">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eceeff"/>
+      <stop offset="0.5" stop-color="#fdf2ee"/>
+      <stop offset="1" stop-color="#eaf5ff"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3a5bff"/>
+      <stop offset="0.5" stop-color="#7b5cff"/>
+      <stop offset="1" stop-color="#ff6b4a"/>
+    </linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40"/></filter>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#1f2a5a" stroke-opacity="0.06"/>
+    </pattern>
+    <clipPath id="card"><rect width="1200" height="340" rx="28"/></clipPath>
+    <style>
+      .blob { animation: drift 14s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+      .b2 { animation-duration: 18s; animation-delay: -4s; }
+      .b3 { animation-duration: 16s; animation-delay: -8s; }
+      .b4 { animation-duration: 20s; animation-delay: -2s; }
+      .grid { animation: slide 12s linear infinite; }
+      .rise { animation: rise 0.9s ease-out both; }
+      .d1 { animation-delay: 0.3s; } .d2 { animation-delay: 0.6s; } .d3 { animation-delay: 0.9s; }
+      .typed { animation: type 2.6s steps(36) 1.2s both; }
+      .caret { animation: blink 1s step-end infinite; }
+      .chip { animation: float 5s ease-in-out infinite; }
+      .c2 { animation-delay: -1.6s; } .c3 { animation-delay: -3.2s; }
+      .bar { animation: grow 2.2s ease-out 1s both; transform-box: fill-box; transform-origin: left; }
+      @keyframes drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(60px, -30px) scale(1.2); } }
+      @keyframes slide { to { transform: translate(40px, 40px); } }
+      @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+      @keyframes type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+      @keyframes blink { 50% { opacity: 0; } }
+      @keyframes float { 50% { transform: translateY(-10px); } }
+      @keyframes grow { from { transform: scaleX(0); } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+
+  <g clip-path="url(#card)">
+    <rect width="1200" height="340" fill="url(#sky)"/>
+    <g filter="url(#blur)">
+      <circle class="blob" cx="180" cy="80" r="140" fill="#8ea2ff" fill-opacity="0.55"/>
+      <circle class="blob b2" cx="1040" cy="60" r="150" fill="#ffaa8c" fill-opacity="0.5"/>
+      <circle class="blob b3" cx="820" cy="320" r="160" fill="#78c8ff" fill-opacity="0.45"/>
+      <circle class="blob b4" cx="420" cy="330" r="120" fill="#ffa0d2" fill-opacity="0.32"/>
+    </g>
+    <rect x="-40" y="-40" width="1280" height="420" fill="url(#grid)" class="grid"/>
+  </g>
+
+  <!-- Le nom et la promesse -->
+  <g font-family="Georgia, 'Times New Roman', serif" font-weight="700">
+    <text x="80" y="150" font-size="84" class="rise" fill="#1f2a5a">Play<tspan fill="#ff6b4a">My</tspan>Job</text>
+  </g>
+  <g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="82" y="200" font-size="30" font-weight="600" fill="#2a44d6" class="typed">Vis le métier avant de postuler.</text>
+    <rect x="82" y="214" width="250" height="6" rx="3" fill="url(#brand)" class="bar"/>
+    <text x="82" y="262" font-size="18" fill="#5b6178" class="rise d2">Une vraie offre d'emploi, une journée de travail jouée avec l'IA,</text>
+    <text x="82" y="288" font-size="18" fill="#5b6178" class="rise d3">et ton score de compatibilité avec le poste.</text>
+  </g>
+
+  <!-- La bulle d'un collègue et les jauges, comme dans le jeu -->
+  <g class="chip" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <rect x="780" y="70" width="330" height="86" rx="18" fill="#ffffff" fill-opacity="0.85" stroke="#ffffff"/>
+    <circle cx="818" cy="113" r="20" fill="url(#brand)"/>
+    <text x="818" y="119" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">C</text>
+    <text x="852" y="104" font-size="13" fill="#5b6178">Carla · 08:30</text>
+    <text x="852" y="128" font-size="16" font-weight="600" fill="#1f2a5a">« La patiente de la salle 4 t'attend ! »</text>
+  </g>
+  <g class="chip c2" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <rect x="860" y="182" width="250" height="96" rx="18" fill="#ffffff" fill-opacity="0.85" stroke="#ffffff"/>
+    <text x="882" y="210" font-size="13" fill="#1f2a5a">Moral de l'équipe</text>
+    <rect x="882" y="218" width="206" height="7" rx="4" fill="#1f2a5a" fill-opacity="0.1"/>
+    <rect x="882" y="218" width="150" height="7" rx="4" fill="#3fb871" class="bar"/>
+    <text x="882" y="248" font-size="13" fill="#1f2a5a">Qualité</text>
+    <rect x="882" y="256" width="206" height="7" rx="4" fill="#1f2a5a" fill-opacity="0.1"/>
+    <rect x="882" y="256" width="172" height="7" rx="4" fill="#3a5bff" class="bar"/>
+  </g>
+  <g class="chip c3" font-family="Georgia, serif" font-weight="700">
+    <rect x="700" y="214" width="132" height="64" rx="16" fill="url(#brand)"/>
+    <text x="766" y="256" font-size="30" fill="#ffffff" text-anchor="middle">82<tspan font-size="15" fill-opacity="0.8">/100</tspan></text>
+  </g>
+</svg>

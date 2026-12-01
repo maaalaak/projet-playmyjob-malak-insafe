@@ -1,14 +1,37 @@
 .offer-card {
+  position: relative;
   height: 100%;
   box-sizing: border-box;
+  overflow: hidden;
   padding: 24px;
-  border: 1px solid var(--color-border);
-  border-radius: 16px;
+  border-radius: 18px;
   background: var(--color-surface);
-  transition: border-color 0.2s ease;
+  box-shadow: 0 10px 26px rgb(31 42 90 / 8%);
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.3s ease;
+
+  // Une barre de couleur en haut de la carte, qui s'élargit au survol.
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--color-blue), var(--color-violet), var(--color-accent));
+    transform: scaleX(0.25);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
 
   &:hover {
-    border-color: var(--color-primary);
+    box-shadow: 0 18px 40px rgb(58 91 255 / 18%);
+    transform: translateY(-6px);
+
+    &::before {
+      transform: scaleX(1);
+    }
   }
 
   &__header {
@@ -48,8 +71,10 @@
     li {
       padding: 4px 12px;
       border-radius: 16px;
-      background: var(--color-background);
+      background: color-mix(in srgb, var(--color-blue) 10%, #ffffff);
+      color: #2a44d6;
       font-size: 0.875rem;
+      font-weight: 500;
     }
   }
 }

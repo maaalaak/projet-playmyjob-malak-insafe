@@ -4,8 +4,14 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px 24px;
+  // Le menu reste en haut quand on fait défiler, sur un fond de verre dépoli.
+  position: sticky;
+  z-index: 5;
+  top: 0;
   padding: 16px 24px;
   border-bottom: 1px solid var(--color-border);
+  background: rgb(255 248 239 / 82%);
+  backdrop-filter: blur(12px);
 
   &__logo {
     font-family: var(--font-display);
@@ -15,7 +21,13 @@
     text-decoration: none;
 
     span {
+      display: inline-block;
       color: var(--color-accent);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    &:hover span {
+      transform: rotate(-8deg) scale(1.15);
     }
   }
 
@@ -32,20 +44,35 @@
     gap: 24px;
   }
 
+  // Le trait sous le lien grandit depuis le centre au survol, et reste sous la page active.
   &__link {
+    position: relative;
     padding-bottom: 4px;
-    border-bottom: 2px solid transparent;
     font-weight: 500;
     color: var(--color-text-muted);
     text-decoration: none;
+    transition: color 0.2s ease;
+
+    &::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--color-accent), var(--color-violet));
+      transform: scaleX(0);
+      transition: transform 0.25s ease;
+    }
 
     &:hover,
     &--active {
       color: var(--color-primary);
-    }
 
-    &--active {
-      border-bottom-color: var(--color-accent);
+      &::after {
+        transform: scaleX(1);
+      }
     }
   }
 

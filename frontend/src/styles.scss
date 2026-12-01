@@ -59,6 +59,35 @@ body {
   background: var(--color-background);
   color: var(--color-primary);
   font: var(--mat-sys-body-large);
+
+  // L'arrière-plan animé de tout le site : trois nappes de couleur douces qui dérivent lentement…
+  &::before {
+    content: '';
+    position: fixed;
+    z-index: -2;
+    inset: -25vmax;
+    background:
+      radial-gradient(38vmax 38vmax at 22% 18%, rgb(58 91 255 / 26%), transparent 65%),
+      radial-gradient(34vmax 34vmax at 82% 32%, rgb(255 107 74 / 22%), transparent 65%),
+      radial-gradient(42vmax 42vmax at 48% 88%, rgb(123 92 255 / 24%), transparent 65%);
+    animation: aurora 34s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+
+  // … et une grille très fine qui glisse doucement, plus visible en haut de l'écran.
+  &::after {
+    content: '';
+    position: fixed;
+    z-index: -1;
+    inset: -64px;
+    background-image:
+      linear-gradient(rgb(31 42 90 / 6%) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(31 42 90 / 6%) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse at 50% 0%, #000 10%, transparent 70%);
+    animation: grid-slide 30s linear infinite;
+    pointer-events: none;
+  }
 }
 
 h1,
@@ -234,5 +263,23 @@ router-outlet + * {
 @keyframes hero-float {
   50% {
     transform: translateY(calc(-50% - 10px)) rotate(-6deg);
+  }
+}
+
+@keyframes aurora {
+  33% {
+    transform: translate(6vmax, 4vmax) rotate(8deg);
+  }
+  66% {
+    transform: translate(-5vmax, 7vmax) rotate(-6deg) scale(1.08);
+  }
+  100% {
+    transform: translate(4vmax, -5vmax) rotate(4deg);
+  }
+}
+
+@keyframes grid-slide {
+  to {
+    transform: translate(64px, 64px);
   }
 }

@@ -4,7 +4,7 @@
   color: rgb(255 255 255 / 80%);
   font-size: 0.925rem;
 
-  // Une fine ligne de couleur qui glisse en haut du pied de page.
+  // Une fine ligne aux couleurs de la marque qui glisse en haut du pied de page.
   &::before {
     content: '';
     position: absolute;
@@ -12,7 +12,7 @@
     right: 0;
     left: 0;
     height: 4px;
-    background: linear-gradient(90deg, #ff6b4a, #ffc43d, #3fd0a5, #4cc3ff, #7b5cff, #ff6b4a);
+    background: linear-gradient(90deg, #ff6b4a, #8ea2ff, #3a5bff, #7b5cff, #ff6b4a);
     background-size: 200% 100%;
     animation: slide 8s linear infinite;
   }
